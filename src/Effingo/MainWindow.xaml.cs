@@ -395,6 +395,8 @@ internal sealed partial class MainWindow : Window
         Empty.Visibility = ready ? Visibility.Collapsed : Visibility.Visible;
         ThisHeading.IsEnabled = ready && _saving is null;
         PageRow.Visibility = p is Page ? Visibility.Visible : Visibility.Collapsed;
+        FramesNote.Visibility = ready && p!.Frames > 1 ? Visibility.Visible : Visibility.Collapsed;
+        LightToggle.IsChecked = p?.Edit.BetterLight ?? false;
         if (p is null || !ready)
         {
             Big.Compare(null, null);
@@ -405,9 +407,7 @@ internal sealed partial class MainWindow : Window
         }
 
         MirrorToggle.IsChecked = p.Edit.Mirror;
-        LightToggle.IsChecked = p.Edit.BetterLight;
-        FramesNote.Visibility = p.Frames > 1 ? Visibility.Visible : Visibility.Collapsed;
-        FramesNote.Text = $"This file holds {p.Frames} pictures. Effingo saves only the first, and never puts this original in the Recycle Bin.";
+        FramesNote.Text = $"This file holds several pictures or layers ({p.Frames}). The copy has only the first picture, or the layers as one. Effingo never puts this original in the Recycle Bin.";
         CropNote.Text = p.Edit.Crop is null ? "Pick a shape." : "Drag the frame, or its sides and corners. Press Crop again to see the result.";
 
         if (Cropping)

@@ -9,7 +9,7 @@ window in front of it. Effingo is not made or approved by ImageMagick Studio.
 
 *Effingo* is Latin for "I form, I portray".
 
-**There is no release yet.** This is an early version, and it has not been tried with ImageMagick itself.
+**There is no release yet.** This is an early version.
 
 ## What it does
 

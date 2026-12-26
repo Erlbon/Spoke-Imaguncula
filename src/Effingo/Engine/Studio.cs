@@ -1,7 +1,9 @@
 // Licensed under the Apache License 2.0.
 using System.IO;
 using System.Globalization;
+using System.IO.Compression;
 using System.Windows.Media.Imaging;
+using System.Xml;
 
 namespace Effingo;
 
@@ -10,7 +12,6 @@ namespace Effingo;
 internal sealed class Studio(string magick) : IDisposable
 {
     private const string ScreenSize = "1600x1600>";
-    private static readonly string[] MayHoldSeveral = [".gif", ".tif", ".tiff", ".webp", ".heic", ".heif", ".avif", ".djvu", ".dcm", ".fax"];
 
     private readonly string _work = Directory.CreateTempSubdirectory("Effingo-").FullName;
     private int _files;
@@ -34,9 +35,7 @@ internal sealed class Studio(string magick) : IDisposable
             await Reading(p, async file =>
             {
                 string size = await Run(stop, [$"{file}[0]", "-auto-orient", "-colorspace", "sRGB", "-print", "%w %h", "-resize", ScreenSize, "-define", "png:compression-level=1", seen]);
-                int frames = 1;
-                if (MayHoldSeveral.Contains(Path.GetExtension(p.Path).ToLowerInvariant()))
-                    frames = int.Parse((await Run(stop, ["identify", "-ping", "-format", "%n\n", file])).Split('\n')[0], CultureInfo.InvariantCulture);
+                int frames = int.Parse((await Run(stop, ["identify", "-ping", "-format", "%n\n", file])).Split('\n')[0], CultureInfo.InvariantCulture);
                 (int w, int h) = Pair(size);
                 p.SetRead(source, Load(seen), w, h, frames);
             }, stop);
@@ -80,7 +79,7 @@ internal sealed class Studio(string magick) : IDisposable
         finally { Drop(In(seen)); }
     }
 
-    /// <summary>Gives <paramref name="use"/> the name of a file in the work folder: the copied original, or the page put together.</summary>
+    /// <summary>Gives <paramref name="use"/> the name of a file in the work folder: the copied original, or the page put together. A drawing is cleaned first.</summary>
     private async Task Reading(Picture p, Func<string, Task> use, CancellationToken stop)
     {
         if (p is Page page)
@@ -100,9 +99,22 @@ internal sealed class Studio(string magick) : IDisposable
         string file = New(extension.Skip(1).All(char.IsAsciiLetterOrDigit) ? extension.ToLowerInvariant() : "");
         try
         {
-            await Task.Run(() => File.Copy(p.Path, In(file)), stop);
-            await use(file);
+            if (!Drawing.Is(Path.GetExtension(file)))
+            {
+                await Task.Run(() => File.Copy(p.Path, In(file)), stop);
+                await use(file);
+                return;
+            }
+            await Task.Run(() =>
+            {
+                using FileStream original = File.OpenRead(p.Path);
+                using Stream plain = extension.EndsWith('z') || extension.EndsWith('Z') ? new GZipStream(original, CompressionMode.Decompress) : original;
+                Drawing.Clean(plain, In(file));
+            }, stop);
+            // Asked for by name, since ImageMagick otherwise tries another program first, and our rules stop it there.
+            await use($"rsvg:{file}");
         }
+        catch (Exception e) when (e is XmlException or InvalidDataException) { throw new MagickException("The drawing is damaged, or it is not an SVG drawing."); }
         catch (MagickException e) { throw new MagickException(Reasons.For(extension, e.Message)); }
         finally
         {
@@ -124,7 +136,7 @@ internal sealed class Studio(string magick) : IDisposable
                 await Reading(p, file => Run(stop, [$"{file}[0]", .. Recipe.Edited(p.Edit, p.Width, p.Height), "-resize", $"{side}x{side}>", cell]), stop);
             }
             string ground = page.Layout.Black ? "black" : "white";
-            await Run(stop, ["montage", .. cells, "-background", ground, "-tile", $"{columns}x", "-geometry", $"{side}x{side}>+{gap}+{gap}", to]);
+            await Run(stop, ["montage", .. cells, "-background", ground, "-tile", $"{columns}x", "-geometry", $"{side}x{side}>+{gap}+{gap}", "-depth", "8", to]);
             if (page.Layout.Shape == PageShape.AsNeeded) return;
             // A4 at 300 dots to the inch
             string a4 = page.Layout.Shape == PageShape.Upright ? "2480x3508" : "3508x2480";

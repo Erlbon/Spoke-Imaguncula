@@ -15,9 +15,9 @@ Effingo opens every picture type that ImageMagick reads by itself. These do not 
 | Web addresses, the clipboard and the screen | Not files. |
 
 A picture is also refused when it is over 64,000 pixels on a side, or when the work takes more than two minutes. An SVG drawing opens,
-but it cannot bring in other files.
+but Effingo first takes out everything in it that points to other files or web pages.
 
 A folder is searched for the endings of picture files (`Reasons.cs`). A file with another ending is always tried when you add it by hand.
 
-The list comes from the source of ImageMagick 7.1.2-39 (`config/delegates.xml.in` and `coders`). It has not been compared with what the
-Windows program answers.
+The list comes from the source of ImageMagick 7.1.2-39 (`config/delegates.xml.in` and `coders`). What the Windows program says it can read
+(`magick -list format`) agrees with it, except that the Windows program cannot read DjVu, JBIG and FlashPix.

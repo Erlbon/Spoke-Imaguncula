@@ -6,10 +6,10 @@ internal static class Reasons
 {
     /// <summary>Endings of picture files ImageMagick reads by itself. A folder is searched for these; a file the user adds by hand is always tried.</summary>
     public static readonly HashSet<string> PictureEndings = new((
-        "jpg jpeg jpe jfif png gif webp heic heif avif avci tif tiff bmp dib ico cur svg svgz psd psb xcf jxl jp2 j2k j2c jpc jpf jpm jpx qoi tga icb vda vst dds exr hdr hdri rgbe " +
-        "3fr arw cr2 cr3 crw dcr dng erf iiq k25 kdc mdc mef mos mrw nef nrw orf pef raf raw rw2 rwl sr2 srf srw x3f " +
-        "emf wmf pcx dcx pcd pct pict pict1 pict2 pbm pgm ppm pnm pam pfm phm ras sun sgi rgbf rla rle xbm xpm xwd wbmp wpg miff mpc fits fts dcm dicom dcm30 dpx cin djvu djv jbg jbig jng mng fpx palm pdb sixel six " +
-        "tim tm2 vicar viff vips otb hrz mtv pix aai art avs cut fax g3 g4 farbfeld ff ftxt ipl pwp sct sfw pgx uhdr ase aseprite").Split(' ').Select(e => "." + e), StringComparer.OrdinalIgnoreCase);
+        "jpg jpeg jpe jfif mpo jps png gif webp heic heif avif avci tif tiff ptif bmp dib ico cur svg svgz psd psb xcf ora jxl jp2 j2k j2c jpc jpf jpm jpx qoi tga icb vda vst dds exr hdr hdri rgbe " +
+        "3fr fff arw cr2 cr3 crw dcr dng erf iiq k25 kdc mdc mef mos mrw nef nrw orf pef raf raw rw2 rwl sr2 srf srw sti x3f " +
+        "emf wmf pcx dcx pcd pct pict pbm pgm ppm pnm pam pfm phm ras sun sgi rla rle xbm xpm wbmp wpg miff mpc fits fts dcm dicom dpx cin jng mng palm pdb sixel six " +
+        "tim tm2 vicar viff vips otb hrz mtv pix aai art avs cut fax g3 g4 farbfeld ff ftxt ipl pwp sct sfw pgx ase aseprite").Split(' ').Select(e => "." + e), StringComparer.OrdinalIgnoreCase);
 
     private static readonly (string Endings, string Program)[] NeedAnother =
     [

@@ -22,10 +22,9 @@
   <policy domain="coder" rights="none" pattern="{AI,EPDF,EPI,EPS,EPSF,EPSI,PCL,PDF,PDFA,POCKETMOD,PS,PS2,PS3,XPS}"/>
   <policy domain="module" rights="none" pattern="VIDEO"/>
 
-  <!-- Not picture files: web addresses, script files, the clipboard and the screen. A drawing (SVG) may not fetch other files. -->
+  <!-- Not picture files: web addresses, script files, the clipboard and the screen. Drawings (SVG) are cleaned in Drawing.cs. -->
   <policy domain="module" rights="none" pattern="{MSL,URL,CLIPBOARD,DPS,SCREENSHOT,X}"/>
   <policy domain="coder" rights="none" pattern="{MVG,MSVG}"/>
   <policy domain="path" rights="none" pattern="@*"/>
   <policy domain="path" rights="none" pattern="|*"/>
-  <policy domain="system" name="svg" rights="none" pattern="external-references"/>
 </policymap>

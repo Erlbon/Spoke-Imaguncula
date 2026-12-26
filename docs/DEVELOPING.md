@@ -24,13 +24,18 @@ dotnet test tests/Effingo.Tests/Effingo.Tests.csproj
 - **A page** ("Put together") is a picture like the others in the strip, made with `montage`.
 - **The look** is Roda's: Metal Light for its light themes, Dark for the others.
 
-## Not checked yet
+- **SVG drawings** are cleaned first (`Engine/Drawing.cs`). ImageMagick 7.1.2-39 fetches the files a drawing names, on this PC and on
+  others, also with its own rule `svg: external-references` set to none.
 
-Nobody has run Effingo with ImageMagick itself. Check this first:
+## What was checked, and what was not
 
-1. `magick -list policy` shows our rules, and they win over the ones that come with the portable file.
-2. Windows' `tar` unpacks ImageMagick's own `.7z`.
-3. A real iPhone picture (HEIC), one from a 48-megapixel camera, and a camera's raw file open.
-4. A picture with a place in it has none after the tick, in all four types. Look with `magick identify -verbose`.
-5. Better light looks right on dark and on pale pictures.
-6. `magick montage` works without a font set up.
+Checked on 26 Dec 2026 with ImageMagick 7.1.2-39 (portable, Q16, x64):
+
+- Our rules win over the ones in the portable file, and Windows' `tar` unpacks its `.7z`.
+- About 40 types of picture that ImageMagick can also write were made and read back.
+- The place, the date and the camera are gone from JPEG, PNG, WebP and AVIF with the tick, and kept without it.
+- PDF and PostScript are refused, also under the name of a picture.
+- Pictures of 48 and 200 megapixels open and get their copies.
+- "Get ImageMagick" fetches the file, checks it and unpacks it.
+
+Not checked: a real iPhone picture (HEIC) and a camera's raw file. ImageMagick can read them but not make them.

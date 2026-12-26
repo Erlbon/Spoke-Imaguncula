@@ -32,6 +32,15 @@ internal sealed record Edit(int Turn, bool Mirror, Crop? Crop, bool BetterLight)
 /// <summary>The arguments ImageMagick gets, without the file names.</summary>
 internal static class Recipe
 {
+    // Half of what auto-gamma would do: all of it turns a night sky into day. It works on a clone without see-through parts, since
+    // both steps would make those solid; the last line puts them back.
+    private static readonly string[] BetterLight =
+    [
+        "-alpha", "set", "(", "+clone", "-alpha", "off", "-contrast-stretch", "0.1%x0.1%",
+        "(", "+clone", "-auto-gamma", ")", "-define", "compose:args=50", "-compose", "blend", "-composite", ")",
+        "+swap", "-compose", "CopyAlpha", "-composite",
+    ];
+
     /// <summary>The camera's own turn first, then the edit.</summary>
     public static List<string> Edited(Edit edit, int width, int height)
     {
@@ -44,7 +53,7 @@ internal static class Recipe
             int cw = Math.Max(1, (int)Math.Round(c.Width * w)), ch = Math.Max(1, (int)Math.Round(c.Height * h));
             a.AddRange(["-crop", $"{cw}x{ch}+{Math.Min((int)Math.Round(c.X * w), w - cw)}+{Math.Min((int)Math.Round(c.Y * h), h - ch)}", "+repage"]);
         }
-        if (edit.BetterLight) a.AddRange(["-contrast-stretch", "0.5%x0.5%", "-auto-gamma"]);
+        if (edit.BetterLight) a.AddRange(BetterLight);
         return a;
     }
 
@@ -62,5 +71,5 @@ internal static class Recipe
 
     /// <summary>The whole command as a person would type it.</summary>
     public static string Command(string input, IEnumerable<string> steps, string output) =>
-        string.Join(' ', new[] { "magick", $"\"{input}\"" }.Concat(steps.Select(s => s.Any(c => " >!%*,".Contains(c)) ? $"\"{s}\"" : s)).Append($"\"{output}\""));
+        string.Join(' ', new[] { "magick", $"\"{input}\"" }.Concat(steps.Select(s => s.Any(c => " >!%*,()".Contains(c)) ? $"\"{s}\"" : s)).Append($"\"{output}\""));
 }
