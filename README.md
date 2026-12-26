@@ -1,15 +1,15 @@
-# Spoke-Effingo
+# Spoke-Imaguncula
 
-Spoke-Effingo makes copies of your pictures: smaller, as another type, cropped, turned, in better light, or several on one page.
+Spoke-Imaguncula makes copies of your pictures: smaller, as another type, cropped, turned, in better light, or several on one page.
 You see before and after side by side, and you can do one picture or a whole folder. It is made for
 [Roda](https://github.com/Erlbon/Roda), a desktop for Windows, but it also works alone.
 
-[ImageMagick](https://imagemagick.org), a program of its own by ImageMagick Studio LLC, does the work on the pictures. Effingo is the
-window in front of it. Effingo is not made or approved by ImageMagick Studio.
+[ImageMagick](https://imagemagick.org), a program of its own by ImageMagick Studio LLC, does the work on the pictures. Imaguncula is the
+window in front of it. Imaguncula is not made or approved by ImageMagick Studio.
 
-*Effingo* is Latin for "I form, I portray".
+*Imaguncula* is Latin for "a little picture".
 
-**There is no release yet.** This is an early version.
+This is an early version.
 
 ## What it does
 
@@ -23,15 +23,15 @@ window in front of it. Effingo is not made or approved by ImageMagick Studio.
 
 ## Your originals
 
-Effingo never changes an original. The copies go in a folder called **Smaller** beside the originals, with the same names. When a name
+Imaguncula never changes an original. The copies go in a folder called **Smaller** beside the originals, with the same names. When a name
 is taken, the copy gets a number.
 
-The tick **Put the originals in the Recycle Bin** is off each time you start Effingo. An original goes there only when its copy is saved.
+The tick **Put the originals in the Recycle Bin** is off each time you start Imaguncula. An original goes there only when its copy is saved.
 
 ## Which files it opens
 
 Every picture type that ImageMagick reads by itself, such as JPEG, PNG, GIF, WebP, HEIC, AVIF, TIFF, BMP, Photoshop, SVG and the raw
-files of cameras. From a file that holds several pictures, Effingo takes the first.
+files of cameras. From a file that holds several pictures, Imaguncula takes the first.
 
 [Files that do not open](docs/FILES.md) has the list of the others, and why.
 
@@ -39,6 +39,6 @@ files of cameras. From a file that holds several pictures, Effingo takes the fir
 
 - 64-bit Windows 10 or 11
 - The [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
-- ImageMagick. If it is missing, press **Get ImageMagick** in Effingo. That is the only time Effingo goes online.
+- ImageMagick. If it is missing, press **Get ImageMagick** in Imaguncula. That is the only time Imaguncula goes online.
 
 [For developers](docs/DEVELOPING.md)

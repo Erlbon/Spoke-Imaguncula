@@ -1,4 +1,4 @@
-# Draws Effingo's two icons: a picture and its smaller likeness, on a dark tile (Effingo.ico) and on a white tile (Effingo-light.ico).
+# Draws Imaguncula's two icons: a picture and its smaller likeness, on a dark tile (Imaguncula.ico) and on a white tile (Imaguncula-light.ico).
 # Run from the repository root: powershell -File art\make-icons.ps1
 Add-Type -AssemblyName System.Drawing
 
@@ -60,6 +60,6 @@ function Write-Ico([bool]$light, [string]$path) {
     [System.IO.File]::WriteAllBytes($path, $out.ToArray())
 }
 
-$here = Join-Path $PSScriptRoot '..\src\Effingo'
-Write-Ico $false (Join-Path $here 'Effingo.ico')
-Write-Ico $true (Join-Path $here 'Effingo-light.ico')
+$here = Join-Path $PSScriptRoot '..\src\Imaguncula'
+Write-Ico $false (Join-Path $here 'Imaguncula.ico')
+Write-Ico $true (Join-Path $here 'Imaguncula-light.ico')

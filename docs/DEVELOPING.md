@@ -1,4 +1,4 @@
-# Spoke-Effingo for developers
+# Spoke-Imaguncula for developers
 
 Back to the [README](../README.md).
 
@@ -7,13 +7,13 @@ Back to the [README](../README.md).
 You need 64-bit Windows 10 or 11 and the .NET 10 SDK.
 
 ```powershell
-dotnet build src/Effingo/Effingo.csproj
-dotnet test tests/Effingo.Tests/Effingo.Tests.csproj
+dotnet build src/Imaguncula/Imaguncula.csproj
+dotnet test tests/Imaguncula.Tests/Imaguncula.Tests.csproj
 ```
 
 ## How it works
 
-- **ImageMagick** (`Engine/Magick.cs`) is looked for in the Roda folder, where its own setup put it, on the PATH, and last beside Effingo.
+- **ImageMagick** (`Engine/Magick.cs`) is looked for in the Roda folder, where its own setup put it, on the PATH, and last beside Imaguncula.
   Every job is a process of its own, with less priority, and it is stopped after 150 seconds.
 - **The rules** (`Rules/policy.xml`) are given to it with `MAGICK_CONFIGURE_PATH`. ImageMagick allows everything that they do not deny.
 - **The originals:** ImageMagick only gets a copy under a plain name (`p12.jpg`) in a work folder. It cannot change the original, and no

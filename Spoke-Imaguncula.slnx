@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Imaguncula/Imaguncula.csproj" />
+  <Project Path="tests/Imaguncula.Tests/Imaguncula.Tests.csproj" />
+</Solution>

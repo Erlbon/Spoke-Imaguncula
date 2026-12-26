@@ -2,11 +2,11 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $version = "$(@(([xml](Get-Content Directory.Build.props)).Project.PropertyGroup)[0].Version)".Trim()
-$name = "Spoke-Effingo-$version-win-x64"
+$name = "Spoke-Imaguncula-$version-win-x64"
 if (Test-Path release) { Remove-Item release -Recurse -Force }
 $dir = "$PSScriptRoot\release\$name"
-dotnet publish src\Effingo\Effingo.csproj -c Release -r win-x64 --self-contained false -o $dir -p:DebugType=none @args
-if ($LASTEXITCODE -ne 0) { throw 'Building Effingo failed.' }
+dotnet publish src\Imaguncula\Imaguncula.csproj -c Release -r win-x64 --self-contained false -o $dir -p:DebugType=none @args
+if ($LASTEXITCODE -ne 0) { throw 'Building Imaguncula failed.' }
 Copy-Item README.md, LICENSE, THIRD-PARTY-NOTICES.md $dir
 Compress-Archive $dir "release\$name.zip"
 Remove-Item $dir -Recurse

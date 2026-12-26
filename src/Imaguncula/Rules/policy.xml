@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What ImageMagick may do when Imaguncula starts it. Written for Imaguncula from ImageMagick's own policy-secure.xml. ImageMagick
+     allows everything that is not denied here. Every picture file it reads by itself is allowed. -->
+<policymap>
+  <!-- Room for a 200-megapixel photo and for wide panoramas; a picture that needs more than this is refused. -->
+  <policy domain="resource" name="thread" value="4"/>
+  <policy domain="resource" name="time" value="120"/>
+  <policy domain="resource" name="memory" value="2GiB"/>
+  <policy domain="resource" name="map" value="4GiB"/>
+  <policy domain="resource" name="area" value="256MP"/>
+  <policy domain="resource" name="disk" value="8GiB"/>
+  <policy domain="resource" name="list-length" value="128"/>
+  <policy domain="resource" name="width" value="64KP"/>
+  <policy domain="resource" name="height" value="64KP"/>
+  <policy domain="system" name="max-memory-request" value="2GiB"/>
+  <policy domain="system" name="max-profile-size" value="64MiB"/>
+  <policy domain="system" name="max-profile-count" value="64"/>
+
+  <!-- No other programs: PDF and PostScript (Ghostscript), Office documents, web pages and video need one. -->
+  <policy domain="delegate" rights="none" pattern="*"/>
+  <policy domain="filter" rights="none" pattern="*"/>
+  <policy domain="coder" rights="none" pattern="{AI,EPDF,EPI,EPS,EPSF,EPSI,PCL,PDF,PDFA,POCKETMOD,PS,PS2,PS3,XPS}"/>
+  <policy domain="module" rights="none" pattern="VIDEO"/>
+
+  <!-- Not picture files: web addresses, script files, the clipboard and the screen. Drawings (SVG) are cleaned in Drawing.cs. -->
+  <policy domain="module" rights="none" pattern="{MSL,URL,CLIPBOARD,DPS,SCREENSHOT,X}"/>
+  <policy domain="coder" rights="none" pattern="{MVG,MSVG}"/>
+  <policy domain="path" rights="none" pattern="@*"/>
+  <policy domain="path" rights="none" pattern="|*"/>
+</policymap>

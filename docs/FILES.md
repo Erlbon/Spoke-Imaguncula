@@ -2,11 +2,11 @@
 
 Back to the [README](../README.md).
 
-Effingo opens every picture type that ImageMagick reads by itself. These do not open, by the rules in `src/Effingo/Rules/policy.xml`:
+Imaguncula opens every picture type that ImageMagick reads by itself. These do not open, by the rules in `src/Imaguncula/Rules/policy.xml`:
 
 | What | Why |
 |---|---|
-| PDF, AI, EPS, PostScript, PCL, XPS | ImageMagick gives them to Ghostscript or a program like it. Effingo starts no other programs. |
+| PDF, AI, EPS, PostScript, PCL, XPS | ImageMagick gives them to Ghostscript or a program like it. Imaguncula starts no other programs. |
 | Word, Excel, PowerPoint, OpenDocument, Visio, EPUB | ImageMagick gives them to LibreOffice. |
 | Video (MP4, MOV, MKV, AVI, WebM and others) | ImageMagick gives it to ffmpeg. |
 | Web pages, DVI, Graphviz drawings, HP-GL plots, Blender files | Each needs a program of its own. |
@@ -15,7 +15,7 @@ Effingo opens every picture type that ImageMagick reads by itself. These do not 
 | Web addresses, the clipboard and the screen | Not files. |
 
 A picture is also refused when it is over 64,000 pixels on a side, or when the work takes more than two minutes. An SVG drawing opens,
-but Effingo first takes out everything in it that points to other files or web pages.
+but Imaguncula first takes out everything in it that points to other files or web pages.
 
 A folder is searched for the endings of picture files (`Reasons.cs`). A file with another ending is always tried when you add it by hand.
 
