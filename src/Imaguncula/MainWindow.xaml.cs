@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
@@ -42,6 +43,9 @@ internal sealed partial class MainWindow : Window
     public MainWindow(IEnumerable<string> start)
     {
         InitializeComponent();
+        Size room = Room();
+        Width = Math.Min(Width, room.Width);
+        Height = Math.Min(Height, room.Height);
         WindowIcon.Follow(this);
         Mark.Source = WindowIcon.Picture(!Imaguncula.Look.Palette.Dark, 24);
         Strip.ItemsSource = _pictures;
@@ -56,6 +60,23 @@ internal sealed partial class MainWindow : Window
         Application.Current.SessionEnding += (_, _) => _done = true;   // Windows shuts down: waiting would only hold it up
         Loaded += (_, _) => { FindMagick(); Add(start); };
     }
+
+    /// <summary>The free room, without the taskbar, on the screen with the mouse: where CenterScreen opens the window.</summary>
+    private Size Room()
+    {
+        GetCursorPos(out ScreenPoint mouse);
+        var screen = new ScreenInfo { Size = Marshal.SizeOf<ScreenInfo>() };
+        GetMonitorInfo(MonitorFromPoint(mouse, 2), ref screen);   // 2: the nearest screen
+        DpiScale dpi = VisualTreeHelper.GetDpi(this);
+        return new Size((screen.Work.Right - screen.Work.Left) / dpi.DpiScaleX, (screen.Work.Bottom - screen.Work.Top) / dpi.DpiScaleY);
+    }
+
+    private struct ScreenPoint { public int X, Y; }
+    private struct ScreenRect { public int Left, Top, Right, Bottom; }
+    private struct ScreenInfo { public int Size; public ScreenRect Whole, Work; public int Flags; }
+    [DllImport("user32.dll")] private static extern bool GetCursorPos(out ScreenPoint point);
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromPoint(ScreenPoint point, int otherwise);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetMonitorInfo(IntPtr screen, ref ScreenInfo info);
 
     /// <summary>Closes at once for the user, and ends when ImageMagick has stopped and the work folder is gone.</summary>
     protected override async void OnClosing(CancelEventArgs e)
