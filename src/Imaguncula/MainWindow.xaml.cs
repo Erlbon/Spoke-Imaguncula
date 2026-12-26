@@ -142,6 +142,7 @@ internal sealed partial class MainWindow : Window
     private async void OnGet(object sender, RoutedEventArgs e)
     {
         GetButton.IsEnabled = false;
+        Tell("");
         await Rest();
         string what = _needsRuntime ? "Microsoft's file" : "ImageMagick";
         var progress = new Progress<double>(share => EmptyMore.Text = share < 1 || !_needsRuntime ? $"Getting {what}: {share:0%}" : "Windows installs Microsoft's file. Say yes when it asks.");
@@ -151,7 +152,9 @@ internal sealed partial class MainWindow : Window
         }
         catch (Exception x) when (x is HttpRequestException or IOException or InvalidDataException or UnauthorizedAccessException or OperationCanceledException or Win32Exception)
         {
-            string why = $"{what} did not arrive. {x.Message}";
+            string why = x is Win32Exception { NativeErrorCode: 1223 }   // no to Windows' question
+                ? "Nothing was installed, because Windows did not get your permission. You can try again."
+                : $"{what} did not arrive. {x.Message}";
             Tell(why);
             if (_studio is null) EmptyMore.Text = why;
             return;
