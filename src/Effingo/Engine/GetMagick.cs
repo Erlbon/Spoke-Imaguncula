@@ -42,9 +42,9 @@ internal static partial class GetMagick
                 if (!Convert.ToHexString(await SHA256.HashDataAsync(got, stop)).Equals(sha256, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("The file is not the one ImageMagick put out. Effingo threw it away.");
 
-            // Windows' own tar reads .7z.
+            // Windows' own tar reads .7z. It loses letters outside the PC's code page in a path it is given, so it works in the folder.
             Directory.CreateDirectory(fresh);
-            using Process tar = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "tar.exe"), ["-xf", file, "-C", fresh]) { CreateNoWindow = true })!;
+            using Process tar = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "tar.exe"), ["-xf", Path.Combine("..", Path.GetFileName(file))]) { WorkingDirectory = fresh, CreateNoWindow = true })!;
             await tar.WaitForExitAsync(stop);
             string? program = Directory.EnumerateFiles(fresh, "magick.exe", SearchOption.AllDirectories).FirstOrDefault();
             if (tar.ExitCode != 0 || program is null) throw new InvalidDataException("Windows could not unpack ImageMagick's file.");
