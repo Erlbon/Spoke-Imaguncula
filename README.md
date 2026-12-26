@@ -38,7 +38,12 @@ files of cameras. From a file that holds several pictures, Imaguncula takes the 
 ## What you need
 
 - 64-bit Windows 10 or 11
-- The [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
-- ImageMagick. If it is missing, press **Get ImageMagick** in Imaguncula. That is the only time Imaguncula goes online.
+- ImageMagick. If it is missing, press **Get ImageMagick** in Imaguncula.
+- Microsoft's Visual C++ runtime, which ImageMagick needs. Many PCs have it. If it is missing, press **Get it from Microsoft**.
+
+These two buttons are the only times Imaguncula goes online.
+
+The smaller file of a release, `Spoke-Imaguncula-<version>-win-x64-net10.zip`, is for Roda, which has .NET 10 for it. The other one has
+.NET in it.
 
 [For developers](docs/DEVELOPING.md)

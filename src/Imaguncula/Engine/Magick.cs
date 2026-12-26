@@ -7,13 +7,18 @@ using Microsoft.Win32;
 namespace Imaguncula;
 
 /// <summary>ImageMagick could not do it. The message is for the user.</summary>
-internal sealed class MagickException(string message) : Exception(message);
+internal class MagickException(string message) : Exception(message);
+
+/// <summary>ImageMagick cannot start, because Windows does not have Microsoft's Visual C++ runtime.</summary>
+internal sealed class RuntimeMissingException() : MagickException("ImageMagick needs a file from Microsoft that is not on this PC.");
 
 /// <summary>Finds ImageMagick and runs it: a process of its own for each job, with the rules in Rules\policy.xml.</summary>
 internal static class Magick
 {
     /// <summary>The rules stop ImageMagick itself after two minutes; this catches one that does not listen.</summary>
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(150);
+
+    private const int DllNotFound = unchecked((int)0xC0000135);
 
     /// <summary>The copy Imaguncula got by itself. It is used only when there is no other.</summary>
     public static string OwnFolder => Path.Combine(AppContext.BaseDirectory, "ImageMagick");
@@ -31,6 +36,7 @@ internal static class Magick
     }
 
     /// <summary>Runs one command in <paramref name="work"/> and gives back what it printed.</summary>
+    /// <exception cref="RuntimeMissingException">It could not start without Microsoft's runtime.</exception>
     /// <exception cref="MagickException">It failed, or took too long.</exception>
     public static async Task<string> Run(string magick, string work, IEnumerable<string> arguments, CancellationToken stop)
     {
@@ -64,6 +70,7 @@ internal static class Magick
             stop.ThrowIfCancellationRequested();
             throw new MagickException("It took more than two minutes, so Imaguncula stopped it.");
         }
+        if (process.ExitCode == DllNotFound) throw new RuntimeMissingException();
         if (process.ExitCode != 0) throw new MagickException(await errors);
         return await said;
     }

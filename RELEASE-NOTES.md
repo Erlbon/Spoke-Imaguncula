@@ -1,13 +1,18 @@
-New in 0.1.0.2: the window fits on small screens. Before, its top edge could be outside the screen.
+New in 0.1.0.3:
+
+- You no longer have to install .NET. It is in the zip.
+- ImageMagick needs a runtime from Microsoft that some PCs do not have. Imaguncula now says so, and gets it for you.
 
 Imaguncula makes copies of your pictures: smaller, as JPEG, PNG, WebP or AVIF, cropped, turned, in better light, or several on one page. You see before and after side by side. It never changes an original.
 
 ## Install
 
-1. Install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64). You need 64-bit Windows 10 or 11.
-2. Download `Spoke-Imaguncula-0.1.0.2-win-x64.zip`, and unpack it.
-3. Double-click `Imaguncula.exe`.
-4. Press **Get ImageMagick**. ImageMagick does the work on the pictures. Imaguncula downloads it (12 MB) from ImageMagick's own releases and checks it. If your Windows cannot unpack the file, install ImageMagick from [its own page](https://imagemagick.org/script/download.php#windows).
+You need 64-bit Windows 10 or 11.
+
+1. Download `Spoke-Imaguncula-0.1.0.3-win-x64.zip`, and unpack it. The smaller file, `-net10.zip`, is for Roda.
+2. Double-click `Imaguncula.exe`.
+3. Press **Get ImageMagick**. ImageMagick does the work on the pictures. Imaguncula downloads it (12 MB) from ImageMagick's own releases and checks it. If your Windows cannot unpack the file, install ImageMagick from [its own page](https://imagemagick.org/script/download.php#windows).
+4. If Imaguncula says that a file from Microsoft is missing, press **Get it from Microsoft**. It downloads Microsoft's own setup (19 MB), checks its signature and starts it. Windows asks for your permission.
 
 ## Things to know
 

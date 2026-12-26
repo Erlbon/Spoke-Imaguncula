@@ -35,6 +35,7 @@ internal sealed partial class MainWindow : Window
     private CancellationTokenSource? _saving;
     private Task _savingNow = Task.CompletedTask;
     private bool _done;
+    private bool _needsRuntime;   // ImageMagick is there, but Windows lacks Microsoft's file for it
     private (Made Made, BitmapSource Seen)? _after;
     private bool _filling;      // the controls are being set from the picture, not by the user
     private string? _savedIn;   // where the last copies went
@@ -58,7 +59,7 @@ internal sealed partial class MainWindow : Window
             MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
         };
         Application.Current.SessionEnding += (_, _) => _done = true;   // Windows shuts down: waiting would only hold it up
-        Loaded += (_, _) => { FindMagick(); Add(start); };
+        Loaded += async (_, _) => { await (_working = FindMagick()); Add(start); };
     }
 
     /// <summary>The free room, without the taskbar, on the screen with the mouse: where CenterScreen opens the window.</summary>
@@ -99,14 +100,33 @@ internal sealed partial class MainWindow : Window
 
     // ---------- ImageMagick ----------
 
-    private void FindMagick()
+    private async Task FindMagick()
     {
         string? magick = Magick.Find();
         _studio?.Dispose();
-        _studio = magick is null ? null : new Studio(magick);
+        _studio = null;
+        _needsRuntime = false;
+        string version = "";
+        if (magick is not null)
+        {
+            var studio = new Studio(magick);
+            try { version = await studio.Version(); }
+            catch (RuntimeMissingException) { _needsRuntime = true; }
+            catch (MagickException) { }   // the first picture will tell what is wrong
+            if (_needsRuntime) studio.Dispose(); else _studio = studio;
+        }
         foreach (UIElement part in new UIElement[] { Adders, Jobs, SaveAll }) part.IsEnabled = _studio is not null;
         GetButton.Visibility = _studio is null ? Visibility.Visible : Visibility.Collapsed;
-        VersionRun.Text = NewerRun.Text = "";
+        VersionRun.Text = version;
+        NewerRun.Text = "";
+        if (_needsRuntime)
+        {
+            EmptyText.Text = "One file from Microsoft is missing";
+            EmptyMore.Text = "ImageMagick needs Microsoft's Visual C++ runtime, which this PC does not have. It is free, and a download of about 19 MB from Microsoft. Windows asks for your permission to install it.";
+            GetButton.Content = "Get it from Microsoft";
+            return;
+        }
+        GetButton.Content = "Get ImageMagick";
         if (_studio is null)
         {
             EmptyText.Text = "ImageMagick is missing";
@@ -117,31 +137,27 @@ internal sealed partial class MainWindow : Window
         EmptyMore.Text = "Imaguncula makes copies. Your originals stay as they are.";
         // Nothing else keeps Imaguncula's own copy up to date, and ImageMagick mends security faults often.
         if (Path.GetDirectoryName(magick) == Magick.OwnFolder && File.GetCreationTimeUtc(magick!) < DateTime.UtcNow.AddDays(-30)) NewerRun.Text = "Get the newest";
-        ShowVersion(_studio);
-    }
-
-    private async void ShowVersion(Studio studio)
-    {
-        try { VersionRun.Text = await studio.Version(); }
-        catch (MagickException) { }   // the first picture will tell what is wrong
     }
 
     private async void OnGet(object sender, RoutedEventArgs e)
     {
         GetButton.IsEnabled = false;
         await Rest();
+        string what = _needsRuntime ? "Microsoft's file" : "ImageMagick";
+        var progress = new Progress<double>(share => EmptyMore.Text = share < 1 || !_needsRuntime ? $"Getting {what}: {share:0%}" : "Windows installs Microsoft's file. Say yes when it asks.");
         try
         {
-            await GetMagick.Run(new Progress<double>(share => EmptyMore.Text = $"Getting ImageMagick: {share:0%}"), default);
+            await (_needsRuntime ? GetRuntime.Run(progress, default) : GetMagick.Run(progress, default));
         }
-        catch (Exception x) when (x is HttpRequestException or IOException or InvalidDataException or UnauthorizedAccessException or OperationCanceledException)
+        catch (Exception x) when (x is HttpRequestException or IOException or InvalidDataException or UnauthorizedAccessException or OperationCanceledException or Win32Exception)
         {
-            Tell($"ImageMagick did not arrive. {x.Message}");
-            if (_studio is null) EmptyMore.Text = $"ImageMagick did not arrive. {x.Message}";
+            string why = $"{what} did not arrive. {x.Message}";
+            Tell(why);
+            if (_studio is null) EmptyMore.Text = why;
             return;
         }
         finally { GetButton.IsEnabled = true; }
-        FindMagick();
+        await (_working = FindMagick());
         foreach (Picture p in _pictures)
         {
             // The finished copies went with the old work folder.

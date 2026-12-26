@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace Imaguncula;
 
-/// <summary>Gets ImageMagick's own portable file from its newest release, when the user presses the button. The only time Imaguncula goes online.</summary>
+/// <summary>Gets ImageMagick's own portable file from its newest release, when the user presses the button. Only this and GetRuntime go online.</summary>
 internal static partial class GetMagick
 {
     private const string Newest = "https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest";
@@ -26,18 +26,7 @@ internal static partial class GetMagick
         try
         {
             if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
-            using (HttpResponseMessage answer = await web.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, stop))
-            {
-                answer.EnsureSuccessStatusCode();
-                await using Stream from = await answer.Content.ReadAsStreamAsync(stop);
-                await using FileStream to = File.Create(file);
-                byte[] part = new byte[1 << 17];
-                for (int n; (n = await from.ReadAsync(part, stop)) > 0;)
-                {
-                    await to.WriteAsync(part.AsMemory(0, n), stop);
-                    if (answer.Content.Headers.ContentLength is { } all) progress.Report((double)to.Length / all);
-                }
-            }
+            await Download(web, address, file, progress, stop);
             await using (FileStream got = File.OpenRead(file))
                 if (!Convert.ToHexString(await SHA256.HashDataAsync(got, stop)).Equals(sha256, StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("The file is not the one ImageMagick put out. Imaguncula threw it away.");
@@ -55,6 +44,20 @@ internal static partial class GetMagick
         {
             File.Delete(file);
             if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
+        }
+    }
+
+    internal static async Task Download(HttpClient web, string address, string file, IProgress<double> progress, CancellationToken stop)
+    {
+        using HttpResponseMessage answer = await web.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, stop);
+        answer.EnsureSuccessStatusCode();
+        await using Stream from = await answer.Content.ReadAsStreamAsync(stop);
+        await using FileStream to = File.Create(file);
+        byte[] part = new byte[1 << 17];
+        for (int n; (n = await from.ReadAsync(part, stop)) > 0;)
+        {
+            await to.WriteAsync(part.AsMemory(0, n), stop);
+            if (answer.Content.Headers.ContentLength is { } all) progress.Report((double)to.Length / all);
         }
     }
 

@@ -15,6 +15,9 @@ dotnet test tests/Imaguncula.Tests/Imaguncula.Tests.csproj
 
 - **ImageMagick** (`Engine/Magick.cs`) is looked for in the Roda folder, where its own setup put it, on the PATH, and last beside Imaguncula.
   Every job is a process of its own, with less priority, and it is stopped after 150 seconds.
+- **Microsoft's Visual C++ runtime** (`Engine/GetRuntime.cs`): ImageMagick's portable file needs `VCOMP140.dll`, which a new Windows does
+  not have. Its program then ends with 0xC0000135, and the window offers Microsoft's own setup. It starts only with Microsoft's signature.
+- **.NET:** `pack.ps1` makes one zip with .NET in it and a small one, which uses the .NET in `..\DotNet` (Roda's) or the one in Windows.
 - **The rules** (`Rules/policy.xml`) are given to it with `MAGICK_CONFIGURE_PATH`. ImageMagick allows everything that they do not deny.
 - **The originals:** ImageMagick only gets a copy under a plain name (`p12.jpg`) in a work folder. It cannot change the original, and no
   file name can be read as a command.
