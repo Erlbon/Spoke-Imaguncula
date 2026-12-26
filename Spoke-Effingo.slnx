@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Effingo/Effingo.csproj" />
+  <Project Path="tests/Effingo.Tests/Effingo.Tests.csproj" />
+</Solution>
