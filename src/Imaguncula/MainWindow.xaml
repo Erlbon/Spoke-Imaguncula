@@ -1,6 +1,6 @@
 <Window x:Class="Imaguncula.MainWindow" x:ClassModifier="internal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:look="clr-namespace:Imaguncula.Look" xmlns:local="clr-namespace:Imaguncula"
+        xmlns:deco="clr-namespace:Roda.Common" xmlns:local="clr-namespace:Imaguncula"
         Title="Imaguncula" Width="1180" Height="820" MinWidth="900" MinHeight="620" WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True" AllowDrop="True" Background="{DynamicResource WindowMetal}" Foreground="{DynamicResource RodaBarText}"
         FontFamily="{DynamicResource TextFont}" FontSize="14">
@@ -80,7 +80,7 @@
         </DockPanel>
 
         <!-- where the copies go -->
-        <look:CutBorder DockPanel.Dock="Bottom" Style="{StaticResource Pane}" Margin="0,8,0,0" Padding="12,8">
+        <deco:DecoBorder DockPanel.Dock="Bottom" Style="{StaticResource Pane}" Margin="0,8,0,0" Padding="12,8">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button x:Name="SaveOne" Style="{StaticResource RodaButton}" Click="OnSaveOne" Margin="0,0,8,0" IsEnabled="False" VerticalAlignment="Center">Save only this one</Button>
@@ -94,10 +94,10 @@
                     <CheckBox x:Name="RecycleTick" Margin="0,4,0,0" HorizontalAlignment="Left">Put the originals in the Recycle Bin</CheckBox>
                 </StackPanel>
             </DockPanel>
-        </look:CutBorder>
+        </deco:DecoBorder>
 
         <!-- all the pictures -->
-        <look:CutBorder x:Name="StripPane" DockPanel.Dock="Bottom" Style="{StaticResource Pane}" Margin="0,8,0,0" Padding="8" Visibility="Collapsed">
+        <deco:DecoBorder x:Name="StripPane" DockPanel.Dock="Bottom" Style="{StaticResource Pane}" Margin="0,8,0,0" Padding="8" Visibility="Collapsed">
             <ListBox x:Name="Strip" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource StripItem}" SelectionChanged="OnPicked" KeyDown="OnStripKey"
                      ScrollViewer.VerticalScrollBarVisibility="Disabled" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="Pictures">
                 <ListBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListBox.ItemsPanel>
@@ -115,23 +115,23 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-        </look:CutBorder>
+        </deco:DecoBorder>
 
         <!-- the jobs -->
-        <look:CutBorder x:Name="Jobs" DockPanel.Dock="Left" Style="{StaticResource Pane}" Width="272" Margin="0,0,8,0" Padding="12,10,4,10">
+        <deco:DecoBorder x:Name="Jobs" DockPanel.Dock="Left" Style="{StaticResource Pane}" Width="272" Margin="0,0,8,0" Padding="12,10,4,10">
             <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
                 <StackPanel Margin="0,0,8,0">
                     <HeaderedContentControl x:Name="AllHeading" Style="{StaticResource Heading}" Header="All pictures">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,6"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoSmall}" Margin="0,0,8,0" /><TextBlock Text="Make smaller" /></DockPanel>
-                            <look:CutBorder Style="{StaticResource Well}">
+                            <deco:DecoBorder Style="{StaticResource Well}">
                                 <UniformGrid Rows="1">
                                     <RadioButton Style="{StaticResource Choice}" Tag="1600" IsChecked="True" Checked="OnSize" ToolTip="1600 pixels on the longest side">E-mail</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="1200" Checked="OnSize" ToolTip="1200 pixels on the longest side">Web</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="0" Checked="OnSize" ToolTip="Keeps the size in pixels">Full</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="-1" Checked="OnSize" ToolTip="Your own size">Own</RadioButton>
                                 </UniformGrid>
-                            </look:CutBorder>
+                            </deco:DecoBorder>
                             <StackPanel x:Name="OwnRow" Visibility="Collapsed" Margin="0,6,0,0">
                                 <TextBlock x:Name="OwnText" Style="{StaticResource Small}" />
                                 <Slider x:Name="OwnSlider" Minimum="200" Maximum="4000" Value="1000" SmallChange="50" LargeChange="200" TickFrequency="50" IsSnapToTickEnabled="True" ValueChanged="OnSlider" AutomationProperties.Name="Longest side in pixels" />
@@ -143,14 +143,14 @@
                             <TextBlock x:Name="PngNote" Style="{StaticResource Small}" Visibility="Collapsed" Margin="0,8,0,0" Text="PNG keeps every detail, so there is no quality to set. The files are large." />
 
                             <DockPanel Margin="0,14,0,6"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoType}" Margin="0,0,8,0" /><TextBlock Text="Save as" /></DockPanel>
-                            <look:CutBorder Style="{StaticResource Well}">
+                            <deco:DecoBorder Style="{StaticResource Well}">
                                 <UniformGrid Rows="1">
                                     <RadioButton Style="{StaticResource Choice}" Tag="Jpeg" IsChecked="True" Checked="OnType" ToolTip="Opens everywhere">JPEG</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="Png" Checked="OnType" ToolTip="Keeps every detail and see-through parts">PNG</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="WebP" Checked="OnType" ToolTip="Often smaller than JPEG; for web pages">WebP</RadioButton>
                                     <RadioButton Style="{StaticResource Choice}" Tag="Avif" Checked="OnType" ToolTip="Often the smallest; older programs cannot open it">AVIF</RadioButton>
                                 </UniformGrid>
-                            </look:CutBorder>
+                            </deco:DecoBorder>
                             <CheckBox x:Name="PlaceTick" Margin="0,14,0,0" Click="OnPlace">Leave out where it was taken</CheckBox>
                             <TextBlock x:Name="PlaceNote" Style="{StaticResource Small}" Visibility="Collapsed" Margin="24,2,0,0" Text="The date and the camera are left out too." />
                         </StackPanel>
@@ -160,7 +160,7 @@
                         <StackPanel>
                             <StackPanel x:Name="PageRow" Visibility="Collapsed" Margin="0,0,0,12">
                                 <TextBlock Text="Pictures side by side" Margin="0,0,0,4" />
-                                <look:CutBorder Style="{StaticResource Well}">
+                                <deco:DecoBorder Style="{StaticResource Well}">
                                     <UniformGrid Rows="1" x:Name="ColumnChoices">
                                         <RadioButton Style="{StaticResource Choice}" Tag="0" Checked="OnColumns" ToolTip="As many as fits best">Auto</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="1" Checked="OnColumns">1</RadioButton>
@@ -168,15 +168,15 @@
                                         <RadioButton Style="{StaticResource Choice}" Tag="3" Checked="OnColumns">3</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="4" Checked="OnColumns">4</RadioButton>
                                     </UniformGrid>
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <TextBlock Text="The page" Margin="0,10,0,4" />
-                                <look:CutBorder Style="{StaticResource Well}">
+                                <deco:DecoBorder Style="{StaticResource Well}">
                                     <DockPanel x:Name="PageChoices">
                                         <RadioButton Style="{StaticResource Choice}" Tag="AsNeeded" Checked="OnPageShape" ToolTip="As large as the pictures need">Fits</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="Upright" Checked="OnPageShape">A4 upright</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="Sideways" Checked="OnPageShape">A4 sideways</RadioButton>
                                     </DockPanel>
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <CheckBox x:Name="BlackTick" Margin="0,10,0,0" Click="OnBlack">Black between the pictures</CheckBox>
                             </StackPanel>
                             <WrapPanel>
@@ -186,7 +186,7 @@
                                 <ToggleButton x:Name="CropToggle" Style="{StaticResource IconToggle}" Click="OnCrop" ToolTip="Crop" AutomationProperties.Name="Crop"><Path Style="{StaticResource Icon}" Data="{StaticResource IcoCrop}" /></ToggleButton>
                             </WrapPanel>
                             <StackPanel x:Name="CropRow" Visibility="Collapsed" Margin="0,8,0,0">
-                                <look:CutBorder Style="{StaticResource Well}">
+                                <deco:DecoBorder Style="{StaticResource Well}">
                                     <UniformGrid Rows="1" x:Name="CropChoices">
                                         <RadioButton Style="{StaticResource Choice}" Tag="whole" Padding="2" Checked="OnShape">Whole</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="free" Checked="OnShape">Free</RadioButton>
@@ -194,7 +194,7 @@
                                         <RadioButton Style="{StaticResource Choice}" Tag="1.3333333333" Checked="OnShape" ToolTip="4:3, or 3:4 for a tall picture">4:3</RadioButton>
                                         <RadioButton Style="{StaticResource Choice}" Tag="1.7777777778" Checked="OnShape" ToolTip="16:9, or 9:16 for a tall picture">16:9</RadioButton>
                                     </UniformGrid>
-                                </look:CutBorder>
+                                </deco:DecoBorder>
                                 <TextBlock x:Name="CropNote" Style="{StaticResource Small}" Margin="0,5,0,0" />
                             </StackPanel>
                             <WrapPanel Margin="0,10,0,0">
@@ -208,9 +208,9 @@
                     </HeaderedContentControl>
                 </StackPanel>
             </ScrollViewer>
-        </look:CutBorder>
+        </deco:DecoBorder>
 
-        <look:CutBorder Style="{StaticResource Pane}" Padding="0">
+        <deco:DecoBorder Style="{StaticResource Pane}" Padding="0">
             <Grid>
                 <local:Stage x:Name="Big" AutomationProperties.Name="Before and after" />
                 <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460" Margin="20">
@@ -219,6 +219,6 @@
                     <Button x:Name="GetButton" Style="{StaticResource RodaButtonHot}" Click="OnGet" Margin="0,16,0,0" HorizontalAlignment="Center" Padding="18,4" MinHeight="32" FontSize="15">Get ImageMagick</Button>
                 </StackPanel>
             </Grid>
-        </look:CutBorder>
+        </deco:DecoBorder>
     </DockPanel>
 </Window>
