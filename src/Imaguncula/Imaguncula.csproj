@@ -13,9 +13,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Roda's typefaces: Jost and Atkinson Hyperlegible Next (SIL Open Font License 1.1, the *-OFL.txt files beside them). -->
-    <Resource Include="Fonts\*.ttf" />
-    <None Include="Fonts\*-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
     <!-- What ImageMagick may do when Imaguncula starts it (Magick.cs). -->
     <None Include="Rules\policy.xml" CopyToOutputDirectory="PreserveNewest" />
     <!-- The dark and the light icon follow Windows' setting (WindowIcon). -->
