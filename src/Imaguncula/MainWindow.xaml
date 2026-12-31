@@ -39,9 +39,9 @@
         <!-- the title bar -->
         <DockPanel DockPanel.Dock="Top" Height="34" Margin="4,0,0,6">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
-                <Button Style="{StaticResource WindowButton}" Click="OnMinimize" ToolTip="Minimize" AutomationProperties.Name="Minimize" Tag="M0,8 h10" />
-                <Button x:Name="MaxButton" Style="{StaticResource WindowButton}" Click="OnMaximize" ToolTip="Maximize" AutomationProperties.Name="Maximize" Tag="M0,0 h9 v9 h-9 z" />
-                <Button Style="{StaticResource WindowButton}" Click="OnClose" ToolTip="Close" AutomationProperties.Name="Close" Tag="M0,0 l9,9 M9,0 l-9,9" />
+                <Button Style="{StaticResource RodaWindowButton}" Click="OnMinimize" ToolTip="Minimize" AutomationProperties.Name="Minimize" Tag="M0,8 h10" />
+                <Button x:Name="MaxButton" Style="{StaticResource RodaWindowButton}" Click="OnMaximize" ToolTip="Maximize" AutomationProperties.Name="Maximize" Tag="M0,0 h9 v9 h-9 z" />
+                <Button Style="{StaticResource RodaWindowButton}" Click="OnClose" ToolTip="Close" AutomationProperties.Name="Close" Tag="M0,0 l9,9 M9,0 l-9,9" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Image x:Name="Mark" Width="20" Height="20" Margin="0,0,8,0" />
@@ -108,7 +108,7 @@
                                 <TextBlock Text="{Binding Name}" FontFamily="{DynamicResource SmallFont}" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
                                 <TextBlock Text="{Binding Said}" Style="{StaticResource Small}" TextWrapping="NoWrap" />
                             </StackPanel>
-                            <Button Style="{StaticResource WindowButton}" Background="{DynamicResource RodaBarRise}" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            <Button Style="{StaticResource RodaWindowButton}" Background="{DynamicResource RodaBarRise}" Width="20" Height="20" HorizontalAlignment="Right" VerticalAlignment="Top"
                                     Click="OnRemove" Focusable="False" ToolTip="Take it out of the list (Delete). The file stays." AutomationProperties.Name="Take it out of the list" Tag="M0,0 l7,7 M7,0 l-7,7" />
                         </Grid>
                     </DataTemplate>

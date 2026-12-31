@@ -27,7 +27,7 @@ internal static class Magick
     public static string? Find()
     {
         using RegistryKey? setup = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\ImageMagick\Current");
-        return new[] { Path.Combine(RodaPlaces.Folder, "ImageMagick"), setup?.GetValue("BinPath") as string }
+        return new[] { Path.Combine(Roda.Common.RodaSettings.Folder, "ImageMagick"), setup?.GetValue("BinPath") as string }
             .Concat((Environment.GetEnvironmentVariable("PATH") ?? "").Split(';'))
             .Append(OwnFolder)
             .Where(f => !string.IsNullOrWhiteSpace(f))
