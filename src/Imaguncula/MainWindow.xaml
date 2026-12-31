@@ -62,9 +62,8 @@
 
         <!-- whose work it is, and the command -->
         <DockPanel DockPanel.Dock="Bottom" Margin="4,8,4,0">
-            <TextBox x:Name="CommandText" DockPanel.Dock="Bottom" Margin="0,6,0,0" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="96" VerticalScrollBarVisibility="Auto"
-                     FontFamily="Consolas" FontSize="13" Padding="8,6" Background="{DynamicResource SettingsTextBoxBackground}" Foreground="{DynamicResource RodaBarText}"
-                     BorderBrush="{DynamicResource RodaBarLine}" AutomationProperties.Name="The command" />
+            <TextBox x:Name="CommandText" Style="{StaticResource RodaTextBox}" DockPanel.Dock="Bottom" Margin="0,6,0,0" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="96" VerticalScrollBarVisibility="Auto"
+                     FontFamily="Consolas" FontSize="13" Padding="8,6" AutomationProperties.Name="The command" />
             <TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}">
                 <Hyperlink Click="OnAbout" Foreground="{DynamicResource RodaBarMuted}">About Imaguncula</Hyperlink>
                 <Run Text="     " />
