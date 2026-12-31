@@ -48,16 +48,9 @@ internal sealed partial class MainWindow : Window
         Width = Math.Min(Width, room.Width);
         Height = Math.Min(Height, room.Height);
         WindowIcon.Follow(this);
-        Mark.Source = WindowIcon.Picture(!Imaguncula.Look.Palette.Dark, 24);
         Strip.ItemsSource = _pictures;
         Big.FrameMoved += frame => { if (Current is { } p) Change(p, p.Edit with { Crop = frame }); };
         _wait.Tick += (_, _) => { _wait.Stop(); _working = Round(_working, _round.Token); };
-        StateChanged += (_, _) =>
-        {
-            // A maximized window reaches past the screen by the width of its frame.
-            All.Margin = new Thickness(WindowState == WindowState.Maximized ? 15 : 8);
-            MaxButton.ToolTip = WindowState == WindowState.Maximized ? "Restore" : "Maximize";
-        };
         Application.Current.SessionEnding += (_, _) => _done = true;   // Windows shuts down: waiting would only hold it up
         Loaded += async (_, _) => { await (_working = FindMagick()); Add(start); };
     }
@@ -597,10 +590,6 @@ internal sealed partial class MainWindow : Window
         try { Process.Start(new ProcessStartInfo(what) { UseShellExecute = true }); }
         catch (Win32Exception x) { Tell($"Windows could not open it. {x.Message}"); }
     }
-
-    private void OnMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
-
-    private void OnMaximize(object sender, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
     private void OnClose(object sender, RoutedEventArgs e) => Close();
 }
