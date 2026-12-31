@@ -19,6 +19,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using Roda.Common;
 
 namespace Imaguncula;
 
@@ -191,15 +192,15 @@ internal sealed partial class MainWindow : Window
     {
         var ask = new OpenFileDialog
         {
-            Title = "Add pictures", Multiselect = true,
-            Filter = $"Pictures|{string.Join(';', Reasons.PictureEndings.Select(x => "*" + x))}|All files|*.*",
+            Title = RodaLanguage.Text("Add pictures"), Multiselect = true,
+            Filter = $"{RodaLanguage.Text("Pictures")}|{string.Join(';', Reasons.PictureEndings.Select(x => "*" + x))}|{RodaLanguage.Text("All files")}|*.*",
         };
         if (ask.ShowDialog(this) == true) Add(ask.FileNames);
     }
 
     private void OnAddFolder(object sender, RoutedEventArgs e)
     {
-        var ask = new OpenFolderDialog { Title = "Add a folder" };
+        var ask = new OpenFolderDialog { Title = RodaLanguage.Text("Add a folder") };
         if (ask.ShowDialog(this) == true) Add([ask.FolderName]);
     }
 
@@ -451,10 +452,10 @@ internal sealed partial class MainWindow : Window
         BitmapSource before = Picture.Shown(p.Before!, p.Edit, true);
         (double w, double h) = Turned(p);
         if (p.Edit.Crop is { } c) (w, h) = (w * c.Width, h * c.Height);
-        Big.LeftTag = Lines("Before", w, h, p.Bytes);
+        Big.LeftTag = Lines(RodaLanguage.Text("Before"), w, h, p.Bytes);
         // The last finished copy stays on the screen while a new one is made, as long as it has the same shape.
         bool fits = _after is { } a && p.Made == a.Made && Math.Abs((double)a.Seen.PixelWidth / a.Seen.PixelHeight - w / h) < 0.02;
-        if (fits) Big.RightTag = Lines("After", p.Made!.Width, p.Made.Height, p.Made.Bytes);
+        if (fits) Big.RightTag = Lines(RodaLanguage.Text("After"), p.Made!.Width, p.Made.Height, p.Made.Bytes);
         Big.Compare(before, fits ? _after!.Value.Seen : null);
     }
 

@@ -45,7 +45,7 @@ internal class Picture(string path) : INotifyPropertyChanged
     /// <summary>Why it cannot be read or made, for the user. Null when it can.</summary>
     public string? Trouble { get => _trouble; set { _trouble = value; Changed(); Changed(nameof(Said)); } }
 
-    public string Said => Trouble is not null ? "Left out" : Made is null ? Sizes.Text(Bytes) : $"{Sizes.Text(Bytes)} → {Sizes.Text(Made.Bytes)}";
+    public string Said => Trouble is not null ? Roda.Common.RodaLanguage.Text("Left out") : Made is null ? Sizes.Text(Bytes) : $"{Sizes.Text(Bytes)} → {Sizes.Text(Made.Bytes)}";
 
     public BitmapSource? Thumb
     {
